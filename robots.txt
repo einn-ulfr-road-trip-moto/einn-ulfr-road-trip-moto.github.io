@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://einn-ulfr-road-trip-moto.github.io/sitemap.xml
