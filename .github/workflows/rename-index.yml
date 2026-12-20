@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Renommer
         run: |
-          git mv einn-ulfr-maquette-site-vitrine.html index.html
+          git mv -f einn-ulfr-maquette-site-vitrine.html index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Renommer le site en index.html"
