@@ -253,7 +253,16 @@ section h2::after{
 .equipe-desc{max-width:720px;margin:7px 0 0;color:var(--gris)}
 .equipe-note{margin:22px 0 0;color:var(--gris)}
 .equipe-note strong{color:var(--texte)}
+.mentions{max-width:860px;margin-top:26px;border-top:1px solid var(--ligne-or)}
+.mention-bloc{padding:22px 0;border-bottom:1px solid var(--ligne)}
+.mention-bloc h3{color:var(--or);font-size:19px;font-weight:600;letter-spacing:.04em}
+.mention-bloc p{margin:9px 0 0;color:var(--gris)}
+.mention-bloc p strong{color:var(--texte)}
+.mention-bloc a{font-weight:600}
 footer{margin-top:64px;padding:38px 20px 44px;background:var(--surface);border-top:1px solid var(--ligne-or);text-align:center}
+footer .f-liens{margin-top:20px}
+footer .f-liens a{color:var(--gris);font-size:15px;font-weight:600;text-underline-offset:4px}
+footer .f-liens a:hover{color:var(--or)}
 footer .f-devise{margin:0;color:var(--or);font-family:Cinzel,serif;font-size:14px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
 footer .f-slogan{margin:12px 0 0;font-family:Cinzel,serif;font-size:23px;font-weight:600}
 footer p{margin:12px auto 0;color:var(--gris);font-size:15px}
@@ -466,12 +475,53 @@ footer p{margin:12px auto 0;color:var(--gris);font-size:15px}
 
     <p class="equipe-note"><strong>La direction me reste.</strong> Mon équipe propose, organise et prépare ; je décide.</p>
   </section>
+
+  <section id="mentions-legales" aria-labelledby="titre-mentions">
+    <div class="section-head">
+      <span class="repere" aria-hidden="true">06</span>
+      <h2 id="titre-mentions">Mentions légales</h2>
+    </div>
+    <p class="lead">En clair : qui est derrière ce site, comment me joindre, et ce qu'il faut savoir sur ses contenus.</p>
+
+    <div class="mentions">
+      <div class="mention-bloc">
+        <h3>Qui publie ce site</h3>
+        <p><strong>Je suis David, le créateur d'Einn Ulfr, et je suis le responsable de ce site et de ce qui y est publié.</strong> C'est un site personnel, ouvert à tout public. Aujourd'hui, il ne me rapporte aucun revenu : je n'y vends rien. Si cela change un jour, ces mentions seront mises à jour.</p>
+      </div>
+
+      <div class="mention-bloc">
+        <h3>Comment me contacter</h3>
+        <p>Vous pouvez me joindre par les chaînes déjà liées sur cette page, dans la partie <a href="#reseaux">« Retrouvez-moi »</a> : par message privé ou en commentaire, selon la plateforme. Je ne publie pas d'adresse personnelle ici.</p>
+      </div>
+
+      <div class="mention-bloc">
+        <h3>Contenus et droits</h3>
+        <p>Les textes, l'emblème du loup et la vidéo de présentation de ce site sont ceux d'Einn Ulfr. Merci de ne pas les reprendre, les modifier ou les réutiliser sans mon accord. Comme indiqué plus haut, la vidéo de présentation est <strong>générée par IA</strong> ; mes vraies vidéos de road trip arriveront avec la caméra embarquée.</p>
+      </div>
+
+      <div class="mention-bloc">
+        <h3>Liens vers mes chaînes</h3>
+        <p>Les liens de cette page mènent vers mes chaînes sur YouTube, Facebook, Instagram, TikTok et Dailymotion. Une fois sur ces plateformes, ce sont leurs règles et leurs conditions qui s'appliquent, et je ne contrôle pas leur fonctionnement.</p>
+      </div>
+
+      <div class="mention-bloc">
+        <h3>Vos données</h3>
+        <p>Sur ce site, il n'y a ni compte à créer, ni formulaire, ni newsletter, ni vente : je ne vous demande aucune information personnelle, et je n'y ai ajouté aucun outil de suivi publicitaire. Si vous me contactez par une de mes chaînes, vos données sont alors traitées par cette plateforme, selon ses propres règles.</p>
+      </div>
+
+      <div class="mention-bloc">
+        <h3>Évolution du site</h3>
+        <p>Je fais au mieux pour que les informations de cette page soient justes et à jour, mais elles peuvent évoluer avec ma route. Mentions mises à jour le <strong>20 décembre 2026</strong>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <p class="f-devise">Liberté · Fidélité · Protection · Dignité</p>
   <p class="f-slogan">Une moto, Mille routes.</p>
   <p>Einn Ulfr – Road trip moto</p>
+  <p class="f-liens"><a href="#mentions-legales">Mentions légales</a></p>
 </footer>
 <script>
 document.getElementById('lire-presentation').addEventListener('click', function () {
