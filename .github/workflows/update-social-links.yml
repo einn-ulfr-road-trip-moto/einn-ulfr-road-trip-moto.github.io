@@ -1,0 +1,53 @@
+name: Update social links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update Facebook, Instagram and Dailymotion links
+        run: |
+          python3 - <<'PY'
+          import collections, pathlib, re, sys
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          found = collections.Counter(re.findall(r'https?://[^"\'<>\s]*(?:facebook|instagram|dailymotion)[^"\'<>\s]*', s, flags=re.I))
+          print('Social URLs before:')
+          for url, count in sorted(found.items()):
+              print(count, url)
+          rules = [
+              ('Facebook', r'https://(?:www\.)?facebook\.com/einn\.ulfr\.2026/?', 'https://www.facebook.com/share/1Csgdg1yaE/'),
+              ('Instagram', r'https://(?:www\.)?instagram\.com/einn\.ulfr_roadtrip/?', 'https://www.instagram.com/einn.ulfr_roadtrip'),
+              ('Dailymotion', r'https://(?:www\.)?dailymotion\.com/@EinnUlfr-Road-trip-moto/?', 'https://www.dailymotion.com/user/EinnUlfr-Road-trip-moto'),
+          ]
+          counts = {}
+          for name, pattern, new in rules:
+              s, counts[name] = re.subn(pattern, new, s, flags=re.I)
+              print(name, 'replacements:', counts[name])
+          if any(count < 2 for count in counts.values()):
+              print('Expected at least 2 occurrences each (visible link + sameAs); aborting without changes.')
+              sys.exit(1)
+          for old in ('facebook.com/einn.ulfr.2026', 'dailymotion.com/@EinnUlfr-Road-trip-moto'):
+              assert old.lower() not in s.lower(), old
+          for new in ('https://www.facebook.com/share/1Csgdg1yaE/', 'https://www.instagram.com/einn.ulfr_roadtrip', 'https://www.dailymotion.com/user/EinnUlfr-Road-trip-moto'):
+              print(new, 'occurrences:', s.count(new))
+              assert s.count(new) >= 2, new
+          p.write_text(s, encoding='utf-8')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Facebook, Instagram and Dailymotion links"
+            git push
+          fi
